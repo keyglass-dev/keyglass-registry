@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds a static `catalog.json` (Obsidian/Homebrew-Tap style) from `sources.json`.
+"""Builds a static `catalog.json` (Obsidian / Homebrew-Tap style) from `sources.json`.
 
-Zero third-party Python dependencies (works on Python 3.9+ and GitHub Actions for $0/mo!).
+Zero third-party Python dependencies (works on Python 3.9+ and GitHub Actions for $0/mo).
 """
 import hashlib
 import json
@@ -33,7 +33,6 @@ def parse_manifest_toml(text: str) -> dict:
         k, v = [p.strip() for p in line.split("=", 1)]
         if section == "__array__":
             continue
-        # Parse basic TOML literal values (strings, bools, string arrays)
         if v.startswith('"') and v.endswith('"'):
             val = v[1:-1]
         elif v in ("true", "false"):
@@ -86,31 +85,38 @@ def main():
             continue
         m = parse_manifest_toml(toml_path.read_text(encoding="utf-8"))
         ep = m.get("entrypoints") or {}
-        entries.append({
+        entry = {
             "id": m["id"],
             "name": m.get("name", m["id"]),
             "version": m.get("version", "1.0.0"),
             "description": m.get("description", ""),
-            "author": m.get("author", "KeyGlass"),
-            "license": m.get("license", "MIT"),
+            "author": m.get("author", "Keyglass"),
+            "license": m.get("license", "MIT OR Apache-2.0"),
             "category": m.get("category", "widget"),
             "tags": m.get("tags", []),
             "host_requirement": m.get("host_requirement", "none"),
             "runs_host_process": bool(ep.get("host")),
             "slot_capable": bool(m.get("slot_capable", False)),
+            "homepage": m.get("homepage") or None,
+            "repository": m.get("repository") or None,
+            "support_url": m.get("support_url") or None,
+            "discord_url": m.get("discord_url") or None,
+            "changelog": m.get("changelog") or None,
             "source": src,
             "sha256": hash_dir(local_dir),
-        })
+        }
+        entries.append(entry)
 
     catalog = {
         "schema_version": 1,
         "id": doc.get("id", "keyglass-official"),
-        "name": doc.get("name", "KeyGlass Official Modules"),
-        "description": doc.get("description", "Curated first-party & community modules for KeyGlass"),
+        "name": doc.get("name", "Keyglass Official Modules"),
+        "description": doc.get("description", "Curated first-party & community modules for Keyglass"),
+        "homepage": doc.get("homepage", "https://github.com/keyglass-dev/keyglass-registry"),
         "entries": sorted(entries, key=lambda e: e["name"].lower()),
     }
     OUT_PATH.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
-    print(f"Built {OUT_PATH} with {len(entries)} modules.")
+    print(f"Built {OUT_PATH} with {len(entries)} rich entries.")
 
 
 if __name__ == "__main__":
