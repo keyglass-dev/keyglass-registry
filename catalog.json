@@ -186,33 +186,6 @@
       "sha256": "12f49c7f545d2123b4aa283209db7d4d107f087d9116f1785315e3c408468bae"
     },
     {
-      "id": "fx-key-particles",
-      "name": "Key-Bouncing & Refracting Particles",
-      "version": "2.0.0",
-      "description": "Sparks burst upward, ricochet inside clear keycaps, then fall, pile up and spill off the sides",
-      "author": "OpenFlux",
-      "license": "MIT OR Apache-2.0",
-      "category": "effect",
-      "tags": [
-        "key-press",
-        "physics",
-        "particles",
-        "3d",
-        "refraction",
-        "visual"
-      ],
-      "host_requirement": "none",
-      "runs_host_process": false,
-      "slot_capable": false,
-      "homepage": null,
-      "repository": null,
-      "support_url": null,
-      "discord_url": null,
-      "changelog": null,
-      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/fx-key-particles",
-      "sha256": "83de35861d63f6496549f1d521f1a327802effc6910a02e073ebcebebd3ff836"
-    },
-    {
       "id": "bg-stream",
       "name": "Live Stream Background",
       "version": "2.0.0",
