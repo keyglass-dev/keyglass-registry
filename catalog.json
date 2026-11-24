@@ -266,7 +266,7 @@
     {
       "id": "widget-pomodoro",
       "name": "Pomodoro Timer",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "description": "Keyboard-standalone Pomodoro focus timer that emits a celebratory surface impulse when a session completes",
       "author": "Keyglass",
       "license": "MIT OR Apache-2.0",
@@ -285,9 +285,9 @@
       "repository": "https://github.com/keyglass-dev/keyglass-modules",
       "support_url": "https://github.com/keyglass-dev/keyglass-modules/issues",
       "discord_url": "https://discord.gg/keyglass",
-      "changelog": "Initial standalone Keyglass v2 release.",
+      "changelog": "v2.0.1: Sharper session progress pill and verified registry update flow.",
       "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/widget-pomodoro",
-      "sha256": "e77b15f3160be19aa66044b0d534dc2c6a7624110a374c1d306fd35183c37874"
+      "sha256": "e85b832e2160fe074d85713d6ffb7d40384e3e6d80d629d694435afd0efbd459"
     },
     {
       "id": "widget-prusa-connect",
