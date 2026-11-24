@@ -107,7 +107,7 @@ def main():
         "id": doc.get("id", "keyglass-official"),
         "name": doc.get("name", "KeyGlass Official Modules"),
         "description": doc.get("description", "Curated first-party & community modules for KeyGlass"),
-        "modules": sorted(entries, key=lambda e: e["name"].lower()),
+        "entries": sorted(entries, key=lambda e: e["name"].lower()),
     }
     OUT_PATH.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
     print(f"Built {OUT_PATH} with {len(entries)} modules.")

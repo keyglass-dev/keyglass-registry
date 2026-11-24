@@ -3,7 +3,7 @@
   "id": "keyglass-official",
   "name": "KeyGlass Official Modules",
   "description": "Official first-party optional modules for KeyGlass (local upstream mirror ready for GitHub org).",
-  "modules": [
+  "entries": [
     {
       "id": "fx-water-ripple-3d",
       "name": "3D Water Ripple",
@@ -153,7 +153,7 @@
       "id": "fx-key-particles",
       "name": "Key-Bouncing & Refracting Particles",
       "version": "2.0.0",
-      "description": "Sparks burst from keys, ricochet or refract through clear keycaps, then fall, pile up and spill off the sides",
+      "description": "Sparks burst upward, ricochet inside clear keycaps, then fall, pile up and spill off the sides",
       "author": "OpenFlux",
       "license": "MIT",
       "category": "effect",
@@ -169,7 +169,7 @@
       "runs_host_process": false,
       "slot_capable": false,
       "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/fx-key-particles",
-      "sha256": "2ac5a861130b644330e1ef495a79377ce95a0b2839f0dc5ec7f951f1f2aa3ddd"
+      "sha256": "c3530c4c9f141f63f7e6bf801d67d69fc577b3ca40d93a8885082e52e2be5a13"
     },
     {
       "id": "bg-stream",
