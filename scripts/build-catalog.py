@@ -102,6 +102,11 @@ def main():
             "support_url": m.get("support_url") or None,
             "discord_url": m.get("discord_url") or None,
             "changelog": m.get("changelog") or None,
+            "changelog_url": m.get("changelog_url") or None,
+            "deprecated": bool(m.get("deprecated", False)),
+            "deprecation_message": m.get("deprecation_message") or None,
+            "moved_to": m.get("moved_to") or None,
+            "replaced_by": m.get("replaced_by") or None,
             "source": src,
             "sha256": hash_dir(local_dir),
         }
