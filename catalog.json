@@ -190,7 +190,7 @@
       "name": "Key-Bouncing & Refracting Particles",
       "version": "2.0.0",
       "description": "Sparks burst upward, ricochet inside clear keycaps, then fall, pile up and spill off the sides",
-      "author": "Keyglass",
+      "author": "OpenFlux",
       "license": "MIT OR Apache-2.0",
       "category": "effect",
       "tags": [
@@ -204,13 +204,13 @@
       "host_requirement": "none",
       "runs_host_process": false,
       "slot_capable": false,
-      "homepage": "https://github.com/keyglass-dev/keyglass-modules/tree/main/fx-key-particles",
-      "repository": "https://github.com/keyglass-dev/keyglass-modules",
-      "support_url": "https://github.com/keyglass-dev/keyglass-modules/issues",
-      "discord_url": "https://discord.gg/keyglass",
-      "changelog": "Initial standalone Keyglass v2 release.",
+      "homepage": null,
+      "repository": null,
+      "support_url": null,
+      "discord_url": null,
+      "changelog": null,
       "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/fx-key-particles",
-      "sha256": "07888ef08fc1d04554f7696435b6412215326751fb8cf9576e12a424442d8df6"
+      "sha256": "83de35861d63f6496549f1d521f1a327802effc6910a02e073ebcebebd3ff836"
     },
     {
       "id": "bg-stream",
