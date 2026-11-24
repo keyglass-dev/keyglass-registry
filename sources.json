@@ -1,0 +1,55 @@
+{
+  "id": "keyglass-official",
+  "name": "KeyGlass Official Modules",
+  "description": "Official first-party optional modules for KeyGlass (local upstream mirror ready for GitHub org).",
+  "sources": [
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/bg-aurora-shader"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/bg-stream"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/companion-idle-pet"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/fx-analog-depth-glow"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/fx-classic-glow"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/fx-classic-rings"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/fx-classic-ripple"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/fx-key-particles"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/fx-water-ripple-3d"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/host-volume-osd"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/streamdeck-bridge"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/widget-media"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/widget-pomodoro"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/widget-prusa-connect"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/widget-system-load"
+    },
+    {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/widget-weather"
+    }
+  ]
+}
