@@ -108,6 +108,11 @@ def main():
             "deprecation_message": m.get("deprecation_message") or None,
             "moved_to": m.get("moved_to") or None,
             "replaced_by": m.get("replaced_by") or None,
+            "preview": (
+                "preview.gif"
+                if (local_dir / "preview.gif").is_file()
+                else ("preview.png" if (local_dir / "preview.png").is_file() else None)
+            ),
             "source": src,
             "sha256": hash_dir(local_dir),
         }
