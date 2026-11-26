@@ -31,6 +31,9 @@
       "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/host-volume-osd"
     },
     {
+      "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/mqtt-bridge"
+    },
+    {
       "source": "/Users/scott.meyer/git/keyglass/keyglass-modules/streamdeck-bridge"
     },
     {
