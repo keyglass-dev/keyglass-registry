@@ -400,7 +400,7 @@
       "replaced_by": null,
       "preview": "preview.png",
       "source": "github:keyglass-dev/keyglass-modules//widget-prusa-connect",
-      "sha256": "aaa9d6a5a44e3673bb598e1ab23dee4ab58e7efb77729ef929fad27382452ac6"
+      "sha256": "40964d0d17c37feb80cc83a07d938bc976ebd434ec64ef4727514be425f7868d"
     },
     {
       "id": "streamdeck-bridge",
