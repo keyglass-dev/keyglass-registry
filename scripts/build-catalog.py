@@ -6,7 +6,10 @@ Zero third-party Python dependencies (works on Python 3.9+ and GitHub Actions fo
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,8 +63,25 @@ def hash_dir(d: Path) -> str:
     return h.hexdigest()
 
 
-def resolve_local_dir(source: str) -> Path | None:
-    if "//" in source and not source.startswith(("http://", "https://", "github:")):
+def resolve_source_dir(source: str, clone_cache: dict, tmp_root: Path) -> Path | None:
+    if source.startswith("github:"):
+        rest = source[len("github:"):]
+        repo_spec, subdir = (rest.split("//", 1) + [""])[:2]
+        repo_path, ref = (repo_spec.split("@", 1) + [""])[:2]
+        cache_key = f"{repo_path}@{ref}"
+        if cache_key not in clone_cache:
+            dest = tmp_root / re.sub(r"[^A-Za-z0-9_.-]+", "_", cache_key)
+            url = f"https://github.com/{repo_path}.git"
+            cmd = ["git", "clone", "--depth", "1"]
+            if ref:
+                cmd += ["--branch", ref]
+            cmd += [url, str(dest)]
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            clone_cache[cache_key] = dest
+        base = clone_cache[cache_key]
+        target = base / subdir.strip("/") if subdir else base
+        return target if target.is_dir() else None
+    if "//" in source and not source.startswith(("http://", "https://")):
         base, sub = source.split("//", 1)
         p = Path(base).expanduser() / sub
         return p if p.is_dir() else None
@@ -72,9 +92,12 @@ def resolve_local_dir(source: str) -> Path | None:
 def main():
     doc = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
     entries = []
-    for item in doc.get("sources", []):
+    clone_cache: dict = {}
+    tmp_root = Path(tempfile.mkdtemp(prefix="kg-registry-build-"))
+    try:
+      for item in doc.get("sources", []):
         src = item["source"]
-        local_dir = resolve_local_dir(src)
+        local_dir = resolve_source_dir(src, clone_cache, tmp_root)
         if local_dir is None:
             if "id" in item and "name" in item:
                 entries.append(item)
@@ -117,6 +140,8 @@ def main():
             "sha256": hash_dir(local_dir),
         }
         entries.append(entry)
+    finally:
+      shutil.rmtree(tmp_root, ignore_errors=True)
 
     catalog = {
         "schema_version": 1,
