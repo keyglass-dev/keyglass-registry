@@ -54,12 +54,24 @@ def parse_manifest_toml(text: str) -> dict:
 def hash_dir(d: Path) -> str:
     h = hashlib.sha256()
     for p in sorted(d.rglob("*")):
-        if p.is_file() and ".git" not in p.parts and p.name != ".DS_Store":
-            rel = p.relative_to(d).as_posix()
-            h.update(rel.encode("utf-8"))
-            h.update(b"\0")
-            h.update(p.read_bytes())
-            h.update(b"\0")
+        if not p.is_file():
+            continue
+        rel = p.relative_to(d).as_posix()
+        if (
+            rel.startswith(".git/")
+            or "/.git/" in rel
+            or rel.startswith("data/")
+            or "/data/" in rel
+            or rel.startswith("__pycache__/")
+            or "/__pycache__/" in rel
+            or rel.endswith(".pyc")
+            or p.name in (".DS_Store", ".keyglass-source.json")
+        ):
+            continue
+        h.update(rel.encode("utf-8"))
+        h.update(b"\0")
+        h.update(p.read_bytes())
+        h.update(b"\0")
     return h.hexdigest()
 
 
