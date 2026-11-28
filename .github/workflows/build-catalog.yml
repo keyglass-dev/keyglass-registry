@@ -1,11 +1,22 @@
-name: Build & Publish KeyGlass Module Catalog
+name: Build & Publish Keyglass Module Catalog
 on:
   push:
     branches: [main]
+    paths:
+      - "sources.json"
+      - "scripts/build-catalog.py"
+      - ".github/workflows/build-catalog.yml"
   pull_request:
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-build
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -17,8 +28,16 @@ jobs:
           python-version: "3.12"
       - name: Compile static catalog.json
         run: python3 scripts/build-catalog.py
-      - name: Upload catalog artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: keyglass-catalog
-          path: catalog.json
+      - name: Validate non-empty catalog.json
+        run: |
+          python3 -c 'import json; d=json.load(open("catalog.json")); assert len(d.get("entries",[])) > 0, "empty catalog"'
+      - name: Commit & publish updated catalog.json on main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if ! git diff --quiet catalog.json; then
+            git config user.name "keyglass-bot"
+            git config user.email "bot@keyglass.dev"
+            git add catalog.json
+            git commit -m "chore(catalog): auto-rebuild catalog.json [skip ci]"
+            git push origin HEAD:main
+          fi
