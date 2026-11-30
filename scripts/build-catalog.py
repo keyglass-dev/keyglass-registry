@@ -118,7 +118,13 @@ def main():
         if not toml_path.is_file():
             print(f"WARN: skipping {src} (missing module.toml)", file=sys.stderr)
             continue
-        m = parse_manifest_toml(toml_path.read_text(encoding="utf-8"))
+        manifest_text = toml_path.read_text(encoding="utf-8")
+        if re.search(r'^\s*kind\s*=\s*"key"', manifest_text, re.MULTILINE):
+            # A key's behavior must come from the user's keymap binding, so a setting that ties a
+            # feature to a physical key is not listable; the module should declare [[actions]].
+            print(f"ERROR: skipping {src}: a kind = \"key\" setting ties a feature to a physical key outside the keymap", file=sys.stderr)
+            continue
+        m = parse_manifest_toml(manifest_text)
         ep = m.get("entrypoints") or {}
         entry = {
             "id": m["id"],
