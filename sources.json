@@ -28,6 +28,9 @@
       "source": "github:keyglass-dev/keyglass-modules//fx-water-ripple-3d"
     },
     {
+      "source": "github:keyglass-dev/keyglass-modules//game-doom"
+    },
+    {
       "source": "github:keyglass-dev/keyglass-modules//host-volume-osd"
     },
     {
